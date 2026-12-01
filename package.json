@@ -1,0 +1,23 @@
+{
+  "name": "workspace-builder-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Software Workspace Builder (Core Engine + Interactive CLI + Web Wizard + Provider-Agnostic AI Plugin & MCP Server)",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:web": "pnpm --filter @workspace-builder/web dev",
+    "cli": "pnpm --filter @workspace-builder/cli start",
+    "ai": "pnpm --filter @workspace-builder/ai-plugin start",
+    "mcp": "pnpm --filter @workspace-builder/ai-plugin mcp"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@workspace-builder/ai-plugin",
+  "version": "1.0.0",
+  "description": "Standalone provider-agnostic AI Plugin & MCP Server for WorkspaceBuilder (OpenAI, Anthropic, Gemini, Ollama & any OpenAI-compatible provider)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "workspace-ai": "./dist/cli.js",
+    "workspace-ai-mcp": "./dist/mcp/server.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node ./dist/cli.js",
+    "mcp": "node ./dist/mcp/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@workspace-builder/core": "workspace:*",
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

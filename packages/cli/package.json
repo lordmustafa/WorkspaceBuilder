@@ -1,0 +1,26 @@
+{
+  "name": "@workspace-builder/cli",
+  "version": "1.0.0",
+  "description": "Interactive CLI wizard, preset scaffolder, and workspace auditor for WorkspaceBuilder",
+  "type": "module",
+  "bin": {
+    "workspace-builder": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node ./dist/index.js",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.0",
+    "@workspace-builder/core": "workspace:*",
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
